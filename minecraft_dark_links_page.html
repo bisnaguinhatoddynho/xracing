@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel — Davi</title>
+  <style>
+    :root{
+      --bg-deep:#050714; /* quase preto */
+      --blue:#0b1b3a;
+      --violet:#5b2bd6;
+      --glass: rgba(255,255,255,0.04);
+      --accent-start:#4b3bd6;
+      --accent-end:#2b4bd6;
+      --card-border: rgba(120,80,255,0.18);
+    }
+    /* Modo intenso */
+    :root.intense{
+      --bg-deep:#020316;
+      --blue:#08143a;
+      --violet:#7b48ff;
+      --accent-start:#8b5cff;
+      --accent-end:#2b6bff;
+      --card-border: rgba(130,100,255,0.28);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e9efff}
+
+    /* Fundo animado estilo "Minecraft" (pixel + zoom lento) */
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(91,43,214,0.12), transparent),
+                  radial-gradient(900px 400px at 90% 80%, rgba(43,75,214,0.12), transparent),
+                  var(--bg-deep);
+      min-height:100%;
+      overflow:hidden;
+      display:flex;align-items:center;justify-content:center;padding:36px;
+    }
+
+    .mc-scene{position:fixed;inset:0;z-index:0;display:block;pointer-events:none}
+    .mc-scene .layer{position:absolute;inset:-10%;background-position:center;background-size:cover;filter:contrast(0.95) saturate(0.95) brightness(0.6);image-rendering:pixelated;transform-origin:center}
+    .mc-scene .layer.l1{background-image:url('/mnt/data/a43c73cb-b563-4797-b021-8b0085851c10.png');animation:move1 30s linear infinite;opacity:0.72}
+    .mc-scene .layer.l2{background-image:url('/mnt/data/a43c73cb-b563-4797-b021-8b0085851c10.png');animation:move2 45s linear infinite;opacity:0.38;transform:scale(1.12)}
+    @keyframes move1{from{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-6%,-3%,0) scale(1.05)}to{transform:translate3d(0,0,0) scale(1)}}
+    @keyframes move2{from{transform:translate3d(0,0,0) scale(1.12)}50%{transform:translate3d(6%,3%,0) scale(1.08)}to{transform:translate3d(0,0,0) scale(1.12)}}
+
+    /* Layout central */
+    .panel{position:relative;z-index:2;max-width:980px;width:100%;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+
+    /* Welcome card */
+    .welcome{padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);border:1px solid var(--card-border);box-shadow:0 10px 40px rgba(5,7,20,0.6)}
+    .welcome h1{margin:0;font-size:1.6rem;line-height:1.1;text-shadow:0 6px 18px rgba(75,59,214,0.12)}
+    .welcome p{margin:12px 0 0;color:#cfd9ff;opacity:0.92}
+
+    /* Cards de links */
+    .links-wrap{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+    .link-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.02);text-decoration:none;color:inherit;border:1px solid transparent;transition:transform .22s ease, box-shadow .22s ease,border-color .22s ease}
+    .link-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,27,58,0.45);border-color:var(--card-border)}
+    .icon{width:44px;height:44px;flex:0 0 44px;border-radius:8px;display:inline-grid;place-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .link-info{flex:1;text-align:left}
+    .link-info .title{font-weight:600}
+    .link-info .sub{font-size:0.85rem;color:#d3dcff;opacity:0.9;margin-top:2px}
+
+    /* Side with single action (Alterar Brilho) */
+    .side{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(20,12,50,0.45), rgba(6,8,20,0.4));border:1px solid var(--card-border);min-height:160px}
+    .side h3{margin:0 0 10px 0}
+    .btn{display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:inherit;text-decoration:none}
+
+    /* Responsivo */
+    @media (max-width:880px){.panel{grid-template-columns:1fr;}.side{order:2}.welcome{order:1}}
+
+    .sparkle{position:absolute;right:18px;top:18px;font-size:0.9rem;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));-webkit-background-clip:text;background-clip:text;color:transparent}
+  </style>
+</head>
+<body>
+  <!-- anúncio (discreto) -->
+  <!-- https://gptonline.ai/ -->
+
+  <div class="mc-scene" aria-hidden="true">
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+  </div>
+
+  <main class="panel">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="sparkle">✨ Painel Davi</div>
+      <h1 id="welcome-title">👋 Bem vindo novamente, Davi! Qual a boa de hoje? 😎</h1>
+      
+
+      <div class="links-wrap" role="list">
+
+        <a class="link-card" role="listitem" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+          <div class="icon" aria-hidden="true">
+            <!-- SVG Instagram simple -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#g1)" stroke-width="1.4"/>
+              <circle cx="12" cy="12" r="3.2" stroke="url(#g1)" stroke-width="1.4"/>
+              <circle cx="17.5" cy="6.5" r="0.7" fill="url(#g1)"/>
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#5b2bd6"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="link-info"><div class="title">Instagram</div><div class="sub">Segue as novidades ✨</div></div>
+        </a>
+
+        <a class="link-card" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <!-- SVG WhatsApp -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.52 3.48A11.92 11.92 0 0012 0C5.373 0 .037 5.373.037 12.001c0 2.113.554 4.093 1.607 5.848L0 24l6.395-1.638A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12 0-3.205-1.249-6.15-3.48-8.522z" fill="#23A551" opacity="0.12"/>
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.472-.148-.672.149-.198.297-.768.966-.942 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.074-.148-.672-1.612-.92-2.207-.242-.58-.487-.5-.672-.51l-.572-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.076 4.487 0 0 .175.073.42.073.273 0 .544-.099.758-.223.235-.134 1.489-.69 1.7-1.358.198-.66.198-1.223.14-1.358-.057-.134-.247-.198-.543-.347z" fill="#23A551"/>
+            </svg>
+          </div>
+          <div class="link-info"><div class="title">WhatsApp Web</div><div class="sub">Conversa rápida 💬</div></div>
+        </a>
+
+        <a class="link-card" href="https://classroom.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <!-- SVG Classroom -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="14" rx="2" stroke="#f1f4ff" stroke-opacity="0.9" stroke-width="1.2"/>
+              <path d="M8 10h8M8 14h4" stroke="#cfe3ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="link-info"><div class="title">Google Classroom</div><div class="sub">Aulas e tarefas 📚</div></div>
+        </a>
+
+        <a class="link-card" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <!-- SVG Drive -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3l4.5 7.79H7.5L12 3zM3 17.25L7.5 9.46h9L21 17.25 12 21l-9-3.75z" fill="#cfe3ff" opacity="0.95"/>
+            </svg>
+          </div>
+          <div class="link-info"><div class="title">Google Drive</div><div class="sub">Ficheiros e pastas ☁️</div></div>
+        </a>
+
+        <a class="link-card" href="https://www.plurall.net" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <!-- SVG Plurall (genérico) -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="#d8dfff" stroke-opacity="0.85" stroke-width="1.1"/>
+              <path d="M8 12h8M8 15h6" stroke="#cfe3ff" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="link-info"><div class="title">Plurall</div><div class="sub">Plataforma escolar ✅</div></div>
+        </a>
+
+      </div>
+
+    </section>
+
+    <aside class="side" aria-labelledby="side-title">
+      <h3 id="side-title">Alterar brilho</h3>
+      <p style="margin-top:6px;margin-bottom:12px;opacity:0.9">Clica para alternar entre <strong>Suave</strong> e <strong>Intenso</strong>.</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="toggle-bright">🌓 Alternar Brilho</button>
+      </div>
+
+      <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)"/>
+      <small style="color:#cfd9ff;opacity:0.8;">Dica: o modo intenso aumenta contraste e glow. ✨</small>
+    </aside>
+  </main>
+
+  <script>
+    // Corrigido: escape da nova linha ao copiar (join('
+'))
+    function copyAll(){
+      const links = [
+        ['Instagram','https://www.instagram.com'],
+        ['WhatsApp Web','https://web.whatsapp.com'],
+        ['Classroom','https://classroom.google.com'],
+        ['Google Drive','https://drive.google.com'],
+        ['Plurall','https://www.plurall.net']
+      ];
+      const text = links.map(l => l[0] + ': ' + l[1]).join('
+');
+      // usa clipboard se disponível
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(text).then(() => alert('Links copiados! ✅'), ()=> alert('Falha ao copiar'));
+      } else {
+        // fallback simples
+        const ta = document.createElement('textarea');ta.value = text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('Links copiados! ✅')}catch(e){alert('Não foi possível copiar')};ta.remove();
+      }
+    }
+
+    // Função para alternar modo de brilho usando classe no :root
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('toggle-bright');
+      // estado inicial (suave)
+      let intense = false;
+      btn.addEventListener('click', ()=>{
+        intense = !intense;
+        if(intense){
+          root.classList.add('intense');
+          btn.textContent = '⚡ Modo Intenso';
+        } else {
+          root.classList.remove('intense');
+          btn.textContent = '🌓 Alternar Brilho';
+        }
+      });
+    })();
+
+    // Pequena melhoria de acessibilidade: foco visível ao usar Tab
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Tab') document.body.style.outline = 'none';
+    });
+  </script>
+
+  <!-- rodapé discreto -->
+  <!-- https://gptonline.ai/ -->
+</body>
+</html>
